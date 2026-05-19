@@ -1,0 +1,46 @@
+run_name: synth
+seed: 42
+
+dataset:
+  name: synth
+  raw_dir: data_raw/synth
+  processed_dir: data_processed/synth
+  delta_days: 365
+  max_T: 10
+  n_people: 20000
+  n_cont: 12
+  n_cat: 4
+  cat_cardinality: [6, 8, 5, 7]
+  n_codes: 500
+  avg_codes_per_t: 3
+  tasks:
+    - name: disease_incidence
+      type: binary
+    - name: mortality
+      type: binary
+  horizons_days: [365, 1095, 1825]  # 1y,3y,5y
+  splits:
+    train_T: 6
+    val_T: 8
+    test_T: 10
+
+model:
+  d_model: 128
+  n_heads: 4
+  n_layers: 3
+  dropout: 0.1
+
+train:
+  batch_size: 256
+  lr: 0.0007
+  weight_decay: 0.01
+  epochs: 8
+  grad_clip: 1.0
+  early_stop_patience: 3
+  pos_weight_clip: 20.0
+
+eval:
+  threshold: 0.5
+  subgroup:
+    enabled: true
+    age_bins: [0, 50, 65, 120]

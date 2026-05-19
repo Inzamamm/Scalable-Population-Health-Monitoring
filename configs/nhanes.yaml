@@ -1,0 +1,40 @@
+run_name: nhanes
+seed: 42
+
+dataset:
+  name: nhanes
+  raw_dir: data_raw/nhanes
+  processed_dir: data_processed/nhanes
+  delta_days: 365
+  max_T: 8
+  tasks:
+    - name: disease_incidence
+      type: binary
+    - name: mortality
+      type: binary
+  horizons_days: [365, 730, 1095, 1460, 1825]
+  splits:
+    train_T: 4
+    val_T: 6
+    test_T: 8
+
+model:
+  d_model: 128
+  n_heads: 4
+  n_layers: 3
+  dropout: 0.1
+
+train:
+  batch_size: 256
+  lr: 0.0007
+  weight_decay: 0.01
+  epochs: 15
+  grad_clip: 1.0
+  early_stop_patience: 5
+  pos_weight_clip: 20.0
+
+eval:
+  threshold: 0.5
+  subgroup:
+    enabled: true
+    age_bins: [18, 50, 65, 120]
