@@ -119,11 +119,6 @@ See:
 - The proposed method outputs mean ± std across runs
 - Baselines are supported via `src/baselines/` (templates included)
 
----
-
-## 7. Citation
-
-If you use this code, please cite your paper.
 
 ---
 
